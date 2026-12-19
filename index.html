@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <title>Квиз-приключение — Учимся играя</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="На главную"><span class="brand-mark">✦</span><span>КВИЗ<span class="brand-accent">ПРИКЛЮЧЕНИЕ</span></span></a>
+    <div class="top-actions"><span class="sound-label" id="soundLabel">Музыка выключена</span><button class="icon-btn" id="soundToggle" aria-label="Включить музыку">♫</button></div>
+  </header>
+
+  <main class="shell">
+    <section class="view active" id="homeView">
+      <div class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="live-dot"></span> ИГРАЕМ • УЧИМСЯ • ПОБЕЖДАЕМ</div>
+          <h1>Большие знания.<br><span>Маленькие герои.</span></h1>
+          <p>Создай своего персонажа, отправляйся в приключение и проверь, сколько ты знаешь!</p>
+          <div class="role-cards">
+            <button class="role-card teacher-card" data-go="teacherLogin"><span class="role-icon">🧑‍🏫</span><span><b>Я учитель</b><small>Создать комнату и провести игру</small></span><span class="arrow">↗</span></button>
+            <button class="role-card student-card" data-go="studentJoin"><span class="role-icon">🎒</span><span><b>Я ученик</b><small>Войти в комнату и играть</small></span><span class="arrow">↗</span></button>
+          </div>
+        </div>
+        <div class="hero-art">
+          <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+          <div class="spark s1">✦</div><div class="spark s2">✧</div><div class="spark s3">✦</div>
+          <div class="hero-mascot"><div class="mascot-hat">✦</div><div class="mascot-face"><i></i><i></i><em></em></div><div class="mascot-body"></div><div class="mascot-feet"></div></div>
+          <div class="float-tag tag-top">+100 XP</div><div class="float-tag tag-bottom">🚀 Вперёд!</div>
+        </div>
+      </div>
+      <div class="feature-strip"><div>🧩 <b>Интересные викторины</b><small>Roblox и Kodu Game Lab</small></div><div>🧑‍🚀 <b>Твой герой</b><small>Настрой персонажа сам</small></div><div>🏆 <b>Таблица лидеров</b><small>Собирай очки и побеждай</small></div></div>
+    </section>
+
+    <section class="view narrow" id="teacherLoginView">
+      <button class="back-link" data-go="home">← На главную</button>
+      <div class="panel">
+        <div class="panel-icon">🧑‍🏫</div><div class="eyebrow">ПАНЕЛЬ УЧИТЕЛЯ</div><h2>С возвращением!</h2><p class="muted">Войдите, чтобы создать игровую комнату.</p>
+        <form id="teacherForm" class="stack">
+          <label>Логин<input id="teacherUser" autocomplete="username" placeholder="Например, teacher1" required></label>
+          <label>Пароль<input id="teacherPass" type="password" autocomplete="current-password" placeholder="Ваш пароль" required></label>
+          <button class="primary-btn" type="submit">Войти в кабинет <span>→</span></button>
+          <p class="hint">Демо-доступ: <b>teacher1</b> / <b>qwerty123</b></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="view narrow" id="studentJoinView">
+      <button class="back-link" data-go="home">← На главную</button>
+      <div class="panel">
+        <div class="panel-icon">🎒</div><div class="eyebrow">ПРИСОЕДИНЯЙСЯ К ИГРЕ</div><h2>Как тебя зовут?</h2><p class="muted">Введи имя и код комнаты от учителя.</p>
+        <form id="studentForm" class="stack">
+          <label>Твоё имя<input id="studentName" maxlength="18" placeholder="Например, Маша" required></label>
+          <label>Код комнаты<input id="roomCodeInput" maxlength="6" class="code-input" placeholder="АБВ123" required></label>
+          <button class="primary-btn" type="submit">Продолжить <span>→</span></button>
+        </form>
+      </div>
+    </section>
+
+    <section class="view" id="avatarView">
+      <button class="back-link" data-go="studentJoin">← Назад</button>
+      <div class="section-heading"><div><div class="eyebrow">ТВОЙ ИГРОВОЙ ГЕРОЙ</div><h2>Создай своего персонажа</h2><p class="muted">Выбери стиль — и отправляйся в приключение!</p></div></div>
+      <div class="avatar-layout">
+        <div class="avatar-stage"><div class="stage-stars">✦　✧　✦</div><div class="avatar-large" id="avatarPreview"><div class="avatar-hair"></div><div class="avatar-eyes"><i></i><i></i></div><div class="avatar-smile"></div><div class="avatar-shirt"></div><div class="avatar-legs"></div></div><div class="avatar-name" id="avatarName">Твой герой</div></div>
+        <div class="panel editor-panel">
+          <h3>Настройка героя</h3>
+          <div class="option-group"><span class="option-title">Цвет тела</span><div class="swatches" id="skinOptions"><button class="swatch selected" data-color="#f4c49b" style="--swatch:#f4c49b"></button><button class="swatch" data-color="#9b6749" style="--swatch:#9b6749"></button><button class="swatch" data-color="#e6a878" style="--swatch:#e6a878"></button><button class="swatch" data-color="#f1d6b8" style="--swatch:#f1d6b8"></button></div></div>
+          <div class="option-group"><span class="option-title">Одежда</span><div class="swatches" id="shirtOptions"><button class="swatch selected" data-color="#7667f5" style="--swatch:#7667f5"></button><button class="swatch" data-color="#20b99a" style="--swatch:#20b99a"></button><button class="swatch" data-color="#ff8b5c" style="--swatch:#ff8b5c"></button><button class="swatch" data-color="#f2c94c" style="--swatch:#f2c94c"></button><button class="swatch" data-color="#e66b9a" style="--swatch:#e66b9a"></button></div></div>
+          <div class="option-group"><span class="option-title">Причёска</span><div class="choice-row" id="hairOptions"><button class="choice selected" data-hair="short">Короткая</button><button class="choice" data-hair="spiky">Ёжик</button><button class="choice" data-hair="none">Без волос</button></div></div>
+          <button class="primary-btn" id="enterLobbyBtn">Готово, в игру! <span>→</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="teacherRoomView">
+      <div class="dashboard-head"><div><div class="eyebrow">УЧИТЕЛЬСКАЯ • ИГРОВАЯ КОМНАТА</div><h2>Ваша игровая площадка</h2><p class="muted">Покажите этот экран ученикам, чтобы они подключились.</p></div><button class="ghost-btn" id="teacherLogout">Выйти</button></div>
+      <div class="teacher-grid">
+        <div class="panel room-card"><div class="eyebrow">КОД ДЛЯ УЧЕНИКОВ</div><div class="room-code" id="teacherRoomCode">------</div><button class="outline-btn" id="copyCode">⧉ Скопировать код</button><p class="hint">Ученики вводят этот код на главной странице.</p><div class="divider"></div><div class="stat-line"><span>Участники в комнате</span><b id="studentCount">0</b></div><div id="studentRoster" class="roster empty-roster">Пока никто не присоединился</div></div>
+        <div class="panel"><div class="eyebrow">ВЫБЕРИТЕ ПРИКЛЮЧЕНИЕ</div><h3>Какую викторину запускаем?</h3><div class="quiz-choice" data-quiz="roblox"><span class="quiz-emoji">🎮</span><span><b>Мир Roblox</b><small>Игры, режимы и создание миров</small></span><span>→</span></div><div class="quiz-choice" data-quiz="kodu"><span class="quiz-emoji">🪐</span><span><b>Kodu Game Lab</b><small>Программирование и игровые миры</small></span><span>→</span></div><p class="hint">После запуска ученики увидят вопрос на своих устройствах.</p><button class="primary-btn" id="startQuizBtn" disabled>Запустить викторину <span>→</span></button></div>
+      </div>
+    </section>
+
+    <section class="view" id="studentLobbyView">
+      <div class="dashboard-head"><div><div class="eyebrow">ТЫ В КОМАНДЕ!</div><h2>Добро пожаловать, <span id="welcomeName">герой</span>!</h2><p class="muted">Комната <b id="lobbyCodeLabel"></b> • Ждём начала викторины.</p></div><div class="mini-avatar" id="lobbyAvatar"></div></div>
+      <div class="lobby-banner"><div><div class="eyebrow">ТВОЁ ПРИКЛЮЧЕНИЕ СКОРО НАЧНЁТСЯ</div><h2>Готов покорять вершины?</h2><p>Когда учитель запустит викторину, здесь появятся вопросы. За каждый правильный ответ ты получишь очки!</p></div><div class="lobby-rocket">🚀</div></div>
+      <div class="panel waiting-panel"><span class="pulse-ring">⌛</span><div><b>Ожидаем учителя...</b><small>Можешь пока придумать имя своему герою!</small></div><span class="waiting-dots">•••</span></div>
+    </section>
+
+    <section class="view" id="quizView">
+      <div class="quiz-top"><div><div class="eyebrow" id="quizCategory">ПРИКЛЮЧЕНИЕ</div><h2 id="quizTitle">Викторина</h2></div><div class="score-pill">⭐ <b id="scoreValue">0</b> XP</div></div>
+      <div class="climb-wrap"><div class="climb-track"><div class="climb-fill" id="climbFill"></div><div class="climb-hero" id="climbHero">🧑‍🚀</div></div><div class="climb-labels"><span>СТАРТ</span><span>ВЕРШИНА 🏁</span></div></div>
+      <div class="quiz-card panel"><div class="question-meta"><span id="questionNumber">ВОПРОС 1 ИЗ 5</span><span id="questionPoints">+100 XP</span></div><h2 id="questionText">Вопрос появится здесь</h2><div class="answers" id="answerList"></div><div class="feedback" id="answerFeedback" aria-live="polite"></div><button class="primary-btn hidden" id="nextQuestionBtn">Следующий вопрос <span>→</span></button></div>
+    </section>
+
+    <section class="view" id="resultsView">
+      <div class="results-hero"><div class="trophy">🏆</div><div class="eyebrow">ПРИКЛЮЧЕНИЕ ЗАВЕРШЕНО</div><h1>Ты справился!</h1><p class="muted">Каждый ответ сделал тебя чуточку сильнее.</p><div class="final-score"><b id="finalScore">0</b><span>XP</span></div></div>
+      <div class="panel leaderboard"><div class="leaderboard-head"><div><div class="eyebrow">ЗАЛ СЛАВЫ</div><h2>Таблица лидеров</h2></div><span>🏅 ТОП ИГРОКОВ</span></div><div id="leaderboardList"></div><button class="primary-btn" id="backHomeBtn">На главную <span>→</span></button></div>
+    </section>
+  </main>
+  <footer>Сделано для любознательных героев <span>✦</span></footer>
+  <div class="toast" id="toast" role="status"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
