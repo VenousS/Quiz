@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Квиз-приключение — Roblox и Kodu</title>
+<style>
+:root{--bg:#100d25;--panel:#1d1940;--panel2:#282253;--ink:#f7f5ff;--muted:#b9b3d8;--cyan:#51e0d0;--purple:#9b7bff;--pink:#ff82b7;--good:#5be3a0}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 15% 0%,#30235f 0,transparent 42%),radial-gradient(ellipse at 90% 90%,#123d50 0,transparent 35%),var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+header{max-width:1100px;margin:auto;padding:26px 22px 10px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:900;font-size:21px;letter-spacing:.2px}.brand span{color:var(--cyan)}.tag{color:var(--muted);font-size:13px}
+main{max-width:1100px;margin:12px auto 50px;padding:0 22px}.panel{background:linear-gradient(145deg,rgba(40,34,83,.96),rgba(25,22,55,.97));border:1px solid #ffffff19;border-radius:24px;padding:clamp(20px,4vw,34px);box-shadow:0 18px 60px #0004}
+h1{font-size:clamp(28px,5vw,46px);line-height:1.08;margin:0 0 12px}h2{font-size:25px;margin:0 0 8px}p{color:var(--muted);margin:7px 0 18px}.center{text-align:center}.hidden{display:none!important}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.field{display:flex;flex-direction:column;gap:7px;margin:12px 0;color:#ddd8f4;font-size:14px}input,select{width:100%;border:1px solid #ffffff26;background:#151231;color:white;padding:13px 14px;border-radius:12px;font:inherit;outline:none}input:focus,select:focus{border-color:var(--cyan)}button{border:0;border-radius:13px;padding:13px 19px;font:700 15px inherit;cursor:pointer;color:#15122c;background:linear-gradient(100deg,var(--cyan),#9af2db);transition:transform .15s,filter .15s}button:hover{transform:translateY(-1px);filter:brightness(1.06)}button.secondary{color:white;background:#ffffff16;border:1px solid #ffffff25}button.purple{color:white;background:linear-gradient(100deg,#7958ed,#b18bff)}button:disabled{opacity:.5;cursor:wait;transform:none}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.tabs{display:flex;gap:9px;margin:20px 0}.tab{flex:1}.tab.active{outline:2px solid var(--cyan);background:#ffffff20;color:white}.note{font-size:13px;color:var(--muted)}.error{color:#ff9ebc;min-height:22px;margin-top:9px}.room-code{font-size:clamp(38px,8vw,68px);font-weight:950;letter-spacing:9px;color:var(--cyan);margin:8px 0}.split{display:grid;grid-template-columns:1.15fr .85fr;gap:20px}.players{display:grid;gap:9px;margin-top:14px}.player-row{display:flex;align-items:center;gap:12px;background:#ffffff0b;border:1px solid #ffffff12;border-radius:14px;padding:10px 12px}.player-row strong{flex:1}.avatar{width:38px;height:44px;position:relative;flex:none}.avatar .head{position:absolute;width:22px;height:22px;border-radius:8px 8px 7px 7px;top:0;left:8px;background:var(--skin)}.avatar .hair{position:absolute;width:24px;height:9px;border-radius:8px 8px 2px 2px;top:-2px;left:7px;background:var(--hair)}.avatar .body{position:absolute;width:26px;height:19px;border-radius:6px;top:22px;left:6px;background:var(--shirt)}.avatar .legs{position:absolute;width:22px;height:8px;top:39px;left:8px;border-radius:2px;background:#d7d2ef}
+.customizer{display:flex;align-items:center;gap:20px;padding:14px;background:#ffffff0b;border-radius:16px;margin:15px 0}.customizer .avatar{transform:scale(1.7);margin:12px}.colors{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;flex:1}.colors label{font-size:12px;color:var(--muted)}input[type=color]{height:38px;padding:3px;cursor:pointer}
+.progress-wrap{height:13px;background:#ffffff17;border-radius:99px;overflow:hidden;margin:16px 0}.progress{height:100%;width:0;background:linear-gradient(90deg,var(--purple),var(--cyan));transition:width .5s}
+.mountain{height:180px;position:relative;overflow:hidden;border-radius:18px;background:linear-gradient(180deg,#29205b,#17183d);margin:15px 0}.mountain:before{content:"";position:absolute;left:12%;bottom:-110px;width:75%;height:230px;background:linear-gradient(135deg,#477d87,#2c4b72);transform:rotate(-17deg);border-radius:35px}.mountain:after{content:"🏁";position:absolute;right:13%;top:13px;font-size:28px}.climber{position:absolute;z-index:2;left:8%;bottom:18px;font-size:31px;transition:left .5s}.question{font-size:22px;font-weight:800;margin:20px 0}.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px}.answer{background:#ffffff10;border:1px solid #ffffff24;color:white;text-align:left;min-height:62px}.answer:hover{border-color:var(--cyan);background:#ffffff1a}.answer.correct{background:#174d46;border-color:var(--good)}.answer.wrong{background:#55233d;border-color:var(--pink)}.rank{font-size:22px;font-weight:900;color:var(--cyan);width:32px}.muted{color:var(--muted)}.footer{margin-top:22px;text-align:center;color:#8f88b5;font-size:12px}
+@media(max-width:720px){.grid,.split{grid-template-columns:1fr}.answers{grid-template-columns:1fr}header{align-items:flex-start;flex-direction:column}.room-code{letter-spacing:5px}}
+</style>
+</head>
+<body>
+<header><div class="brand">⛰️ КВИЗ<span>ПРИКЛЮЧЕНИЕ</span></div><div class="tag">Roblox · Kodu Game Lab · играем вместе</div></header>
+<main>
+<section id="home" class="panel">
+  <div class="center"><h1>Готов к игровому<br>приключению?</h1><p>Создай комнату для класса или присоединяйся к игре по коду.</p></div>
+  <div class="tabs"><button class="tab active" id="teacherTab" onclick="showRole('teacher')">Я учитель</button><button class="tab secondary" id="studentTab" onclick="showRole('student')">Я ученик</button></div>
+  <div id="teacherForm">
+    <div class="grid"><label class="field">Логин учителя<input id="login" value="teacher1" autocomplete="username"></label><label class="field">Пароль<input id="password" type="password" value="qwerty123" autocomplete="current-password"></label></div>
+    <label class="field">Тема викторины<select id="quiz"><option value="roblox">Roblox</option><option value="kodu">Kodu Game Lab</option></select></label>
+    <div class="actions"><button onclick="createRoom()">Создать комнату</button></div><div class="error" id="teacherError"></div>
+  </div>
+  <div id="studentForm" class="hidden">
+    <div class="grid"><label class="field">Код комнаты<input id="joinCode" maxlength="5" placeholder="Например, A7K2P"></label><label class="field">Твоё имя<input id="playerName" maxlength="18" placeholder="Как тебя зовут?"></label></div>
+    <div class="customizer"><div class="avatar" id="previewAvatar"><div class="hair"></div><div class="head"></div><div class="body"></div><div class="legs"></div></div><div class="colors">
+      <label>Кожа<input id="skin" type="color" value="#f2bd91" oninput="paintAvatar()"></label><label>Одежда<input id="shirt" type="color" value="#8b5cf6" oninput="paintAvatar()"></label><label>Волосы<input id="hair" type="color" value="#3b2418" oninput="paintAvatar()"></label>
+    </div></div>
+    <div class="actions"><button onclick="joinRoom()">Войти в игру</button></div><div class="error" id="studentError"></div>
+  </div>
+  <div class="footer">Для игры каждый участник открывает эту страницу на своём компьютере.</div>
+</section>
+
+<section id="teacherRoom" class="panel hidden">
+  <div class="split"><div><div class="tag">КОМНАТА СОЗДАНА · ПОКАЖИ КОД КЛАССУ</div><h1>Подключайтесь!</h1><div class="room-code" id="roomCode">-----</div><p>Ученики открывают сайт, выбирают «Я ученик» и вводят этот код.</p><div class="actions"><button id="startBtn" onclick="startGame()">Начать викторину</button><button class="secondary" onclick="copyCode()">Скопировать код</button></div><div class="error" id="startError"></div></div>
+  <div><h2>Участники <span id="playerCount" class="muted">0</span></h2><div id="teacherPlayers" class="players"><p>Ждём первых игроков…</p></div><p class="note">Список обновляется автоматически.</p></div></div>
+  <div id="teacherActive" class="hidden"><hr style="border-color:#ffffff20;margin:24px 0"><h2>Игра идёт!</h2><p>Показывай этот экран классу — здесь видны очки и прогресс участников.</p><div id="teacherLeaderboard" class="players"></div></div>
+</section>
+
+<section id="studentRoom" class="panel hidden">
+  <div class="split"><div><div class="tag" id="studentStatus">ТЫ В КОМАНДЕ</div><h1 id="welcomeName">Привет!</h1><p id="waitText">Ждём, пока учитель начнёт викторину.</p><div class="mountain"><div class="climber" id="climber">🧗</div></div><div class="progress-wrap"><div class="progress" id="progress"></div></div><p id="progressText" class="note">0 из 5 вопросов</p></div>
+  <div><div id="quizArea" class="hidden"><div class="tag" id="quizLabel">ВОПРОС 1 ИЗ 5</div><div class="question" id="questionText"></div><div class="answers" id="answers"></div><p id="feedback" class="error"></p></div><div id="finished" class="hidden center"><div style="font-size:55px">🏆</div><h2>Ты на вершине!</h2><p>Отличная работа. Посмотри, какое место ты занял в таблице.</p></div><h2>Таблица лидеров</h2><div id="studentLeaderboard" class="players"></div></div></div>
+</section>
+</main>
+<script>
+const API_URL = "https://script.google.com/macros/s/AKfycbxQZoNyL_YaI0OFguEZoAO2mXmOBIw_mW0IN5e6wr2ZeCmuzu34GC3STZhf6pZp93SLnA/exec";
+const QUIZZES = {
+ roblox:[
+  {q:"Как называется игровая валюта Roblox?",a:["Coins","Robux","V-Bucks","Gems"]},
+  {q:"Как называется программа для создания игр в Roblox?",a:["Roblox Studio","Roblox Maker","Game Builder","Studio Play"]},
+  {q:"Как называется персонаж игрока в Roblox?",a:["Hero","Avatar","Bot","Skinner"]},
+  {q:"Что означает obby в Roblox?",a:["Гонки","Полоса препятствий","Магазин","Чат"]},
+  {q:"Можно ли создавать собственные игры в Roblox Studio?",a:["Да","Нет","Только на телефоне","Только с подпиской"]}
+ ],
+ kodu:[
+  {q:"Для чего предназначен Kodu Game Lab?",a:["Для монтажа видео","Для создания игр","Для рисования таблиц","Для общения"]},
+  {q:"Как обычно управляют персонажами в Kodu?",a:["Правилами WHEN и DO","Только текстовым кодом","Голосом","Формулами Excel"]},
+  {q:"Что такое объект в игре?",a:["Элемент игрового мира","Пароль","Музыка","Сохранение"]},
+  {q:"Что помогает задать поведение персонажа?",a:["Правило","Цвет фона","Название файла","Громкость"]},
+  {q:"Можно ли создать игру без написания длинного текста кода?",a:["Да, с помощью визуальных правил","Нет","Только на телефоне","Только онлайн"]}
+ ]
+};
+let roomCode="", player=null, role="teacher", isTeacher=false, pollTimer=null, lastStep=-1, busy=false;
+function showRole(r){role=r;document.getElementById("teacherForm").classList.toggle("hidden",r!=="teacher");document.getElementById("studentForm").classList.toggle("hidden",r!=="student");document.getElementById("teacherTab").classList.toggle("active",r==="teacher");document.getElementById("studentTab").classList.toggle("active",r==="student");document.getElementById("studentTab").classList.toggle("secondary",r!=="student");document.getElementById("teacherTab").classList.toggle("secondary",r!=="teacher")}
+function paintAvatar(){let a=document.getElementById("previewAvatar");a.style.setProperty("--skin",document.getElementById("skin").value);a.style.setProperty("--shirt",document.getElementById("shirt").value);a.style.setProperty("--hair",document.getElementById("hair").value)}
+paintAvatar();
+function api(params){return new Promise((resolve,reject)=>{if(!API_URL.startsWith("https://script.google.com/")){reject(new Error("Сначала вставь URL веб-приложения в переменную API_URL в index.html."));return}const cb="quizcb_"+Math.random().toString(36).slice(2);const s=document.createElement("script");const timer=setTimeout(()=>{cleanup();reject(new Error("Сервер не ответил. Проверь интернет и URL веб-приложения."))},12000);function cleanup(){clearTimeout(timer);delete window[cb];s.remove()}window[cb]=(data)=>{cleanup();resolve(data)};const q=new URLSearchParams({...params,callback:cb});s.src=API_URL+"?"+q.toString();s.onerror=()=>{cleanup();reject(new Error("Не удалось связаться с сервером Google Apps Script."))};document.body.appendChild(s)})}
+function showError(id,msg){document.getElementById(id).textContent=msg}
+async function createRoom(){showError("teacherError","");try{let r=await api({action:"create",user:document.getElementById("login").value,pass:document.getElementById("password").value,quiz:document.getElementById("quiz").value});if(!r.ok)throw Error(r.error);roomCode=r.code;isTeacher=true;document.getElementById("roomCode").textContent=roomCode;document.getElementById("home").classList.add("hidden");document.getElementById("teacherRoom").classList.remove("hidden");document.getElementById("startBtn").disabled=false;poll()}catch(e){showError("teacherError",e.message)}}
+async function joinRoom(){showError("studentError","");try{const name=document.getElementById("playerName").value.trim();if(!name)throw Error("Введи своё имя.");let r=await api({action:"join",code:document.getElementById("joinCode").value.trim().toUpperCase(),name,skin:document.getElementById("skin").value,shirt:document.getElementById("shirt").value,hair:document.getElementById("hair").value});if(!r.ok)throw Error(r.error);roomCode=r.room.code;player=r.player;document.getElementById("home").classList.add("hidden");document.getElementById("studentRoom").classList.remove("hidden");document.getElementById("welcomeName").textContent="Привет, "+player.name+"!";poll()}catch(e){showError("studentError",e.message)}}
+async function startGame(){try{document.getElementById("startBtn").disabled=true;let r=await api({action:"start",code:roomCode,user:document.getElementById("login").value,pass:document.getElementById("password").value});if(!r.ok)throw Error(r.error);poll()}catch(e){document.getElementById("startBtn").disabled=false;showError("startError",e.message)}}
+function copyCode(){if(navigator.clipboard)navigator.clipboard.writeText(roomCode).then(()=>showError("startError","Код скопирован!"));else showError("startError","Код комнаты: "+roomCode)}
+function poll(){if(pollTimer)clearInterval(pollTimer);refresh();pollTimer=setInterval(refresh,2200)}
+async function refresh(){if(!roomCode)return;try{let r=await api({action:"state",code:roomCode,playerId:player?player.id:""});if(!r.ok)return;if(isTeacher)renderTeacher(r.room);else if(player){player=r.player||player;renderStudent(r.room,player)}}catch(e){console.warn(e)}}
+function avatarHtml(a){return `<div class="avatar" style="--skin:${a.skin};--shirt:${a.shirt};--hair:${a.hair}"><div class="hair"></div><div class="head"></div><div class="body"></div><div class="legs"></div></div>`}
+function renderPlayers(target,players){const el=document.getElementById(target);if(!players.length){el.innerHTML='<p class="muted">Пока никого нет…</p>';return}el.innerHTML=players.map((p,i)=>`<div class="player-row"><span class="rank">${i+1}</span>${avatarHtml(p.avatar)}<strong>${escapeHtml(p.name)}</strong><span>${p.score} XP</span></div>`).join("")}
+function renderTeacher(room){document.getElementById("playerCount").textContent=room.players.length;renderPlayers("teacherPlayers",room.players);if(room.status==="active"){document.getElementById("startBtn").classList.add("hidden");document.getElementById("teacherActive").classList.remove("hidden");renderPlayers("teacherLeaderboard",room.players)}}
+function renderStudent(room,p){const total=QUIZZES[room.quiz].length;const step=p.step;document.getElementById("progress").style.width=(step/total*100)+"%";document.getElementById("progressText").textContent=step+" из "+total+" вопросов · "+p.score+" XP";document.getElementById("climber").style.left=(8+step/total*70)+"%";renderPlayers("studentLeaderboard",room.players);
+ if(room.status!=="active"){document.getElementById("waitText").textContent="Учитель скоро начнёт викторину. Оставайся на этой странице.";return}
+ document.getElementById("waitText").textContent="Отвечай на вопросы и поднимайся к вершине!";
+ if(p.done){document.getElementById("quizArea").classList.add("hidden");document.getElementById("finished").classList.remove("hidden");return}
+ document.getElementById("finished").classList.add("hidden");document.getElementById("quizArea").classList.remove("hidden");
+ if(lastStep!==step){lastStep=step;const q=QUIZZES[room.quiz][step];document.getElementById("quizLabel").textContent="ВОПРОС "+(step+1)+" ИЗ "+total;document.getElementById("questionText").textContent=q.q;document.getElementById("feedback").textContent="";document.getElementById("answers").innerHTML=q.a.map((a,i)=>`<button class="answer" onclick="sendAnswer(${step},${i},this)">${a}</button>`).join("")}
+}
+async function sendAnswer(index,choice,button){if(busy)return;busy=true;document.querySelectorAll(".answer").forEach(b=>b.disabled=true);try{const r=await api({action:"answer",code:roomCode,playerId:player.id,index,choice});if(!r.ok)throw Error(r.error);player=r.player;document.getElementById("feedback").textContent=r.explanation;document.getElementById("feedback").style.color=r.correct?"#5be3a0":"#ff9ebc";button.classList.add(r.correct?"correct":"wrong");lastStep=-1;setTimeout(refresh,850)}catch(e){document.getElementById("feedback").textContent=e.message;document.querySelectorAll(".answer").forEach(b=>b.disabled=false)}finally{busy=false}}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+</script>
+</body></html>
